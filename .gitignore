@@ -1,0 +1,26 @@
+# Secrets and personal configuration - never commit
+.env
+accounts.json
+
+# Bank data - never commit. Keep the folder, ignore its contents.
+import/*
+!import/.gitkeep
+
+# Any bank export that lands elsewhere
+*.csv
+*.CSV
+*.qfx
+*.QFX
+*.ofx
+*.OFX
+*.qbo
+*.QBO
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

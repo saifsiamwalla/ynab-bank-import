@@ -1,0 +1,80 @@
+{
+  "_comment": [
+    "Copy this file to accounts.json and fill in your own values.",
+    "accounts.json is gitignored - it holds your real YNAB account IDs.",
+    "",
+    "Find your account IDs:  GET https://api.ynab.com/v1/plans/{plan_id}/accounts",
+    "Find your plan ID:      GET https://api.ynab.com/v1/plans",
+    "",
+    "Rules are evaluated top to bottom, first match wins. Put your most",
+    "specific rules first.",
+    "",
+    "match options (any combination):",
+    "  filename_contains - string or list; case-insensitive substring of the filename",
+    "  content_contains  - string or list; ALL must appear in the file's first 25 lines",
+    "  extension         - string or list; e.g. \".qfx\" or [\".ofx\", \".qbo\"]",
+    "",
+    "format options:",
+    "  csv_signed - CSV with one signed amount column (negative = outflow)",
+    "  csv_split  - CSV with separate debit and credit columns",
+    "  ofx        - OFX / QFX / QBO (both OFX 1.x SGML and 2.x XML)"
+  ],
+
+  "accounts": [
+    {
+      "name": "Bank A Checking",
+      "ynab_account_id": "00000000-0000-0000-0000-000000000001",
+      "format": "csv_signed",
+      "match": { "filename_contains": "BankA-Checking" },
+      "columns": {
+        "date": "Date",
+        "payee": "Description",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "date_format": "%Y-%m-%d",
+      "cleared_when": "posted"
+    },
+    {
+      "name": "Bank A Savings",
+      "ynab_account_id": "00000000-0000-0000-0000-000000000002",
+      "format": "csv_signed",
+      "match": { "filename_contains": "BankA-Savings" },
+      "columns": {
+        "date": "Date",
+        "payee": "Description",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "date_format": "%Y-%m-%d",
+      "cleared_when": "posted"
+    },
+    {
+      "name": "Bank B Credit Card",
+      "ynab_account_id": "00000000-0000-0000-0000-000000000003",
+      "format": "ofx",
+      "match": { "extension": ".qfx" }
+    },
+    {
+      "name": "Bank C Checking",
+      "ynab_account_id": "00000000-0000-0000-0000-000000000004",
+      "format": "csv_split",
+      "match": { "content_contains": ["Amount Debit", "Amount Credit"] },
+      "columns": {
+        "date": "Date",
+        "payee": "Description",
+        "memo": "Memo",
+        "debit": "Amount Debit",
+        "credit": "Amount Credit"
+      },
+      "date_format": "%m/%d/%Y",
+      "header_row_contains": "Amount Debit"
+    },
+    {
+      "name": "Bank C Checking (OFX export)",
+      "ynab_account_id": "00000000-0000-0000-0000-000000000004",
+      "format": "ofx",
+      "match": { "extension": [".ofx", ".qbo"] }
+    }
+  ]
+}
